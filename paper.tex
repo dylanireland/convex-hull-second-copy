@@ -1,0 +1,680 @@
+% Regular polygons and the convex hull of two touching copies. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Regular polygons and the convex hull of two touching copies}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ctr}{c^{\mathrm{tr}}}
+\newcommand{\file}[1]{\texttt{#1}}
+\DeclareMathOperator{\conv}{conv}
+
+\title[Regular polygons and two touching copies]{Regular polygons and the convex hull of two touching copies}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{52A40, 52A10, 52A38, 51M16}
+\keywords{convex polygon, regular polygon, convex hull, area, translate, reflection, volume product}
+
+\begin{document}
+
+\begin{abstract}
+Take a convex polygon and a second copy of it that touches it, made by a translation, by a reflection in a point or by a
+reflection in a line, and compare the area of the convex hull of both with the area of the polygon. G.Horv\'ath and
+L\'angi asked in 2014 whether among all convex $m$-gons the regular one has the smallest maximal ratio, for every
+$m\ge3$ and for each of the three kinds of copies. They proved this for small $m$, up to $5$ for translations and point
+reflections and up to $4$ for line reflections. We show that the answer is no in all three cases for every $m\ge7$ that
+is not of the form $4k+2$. For translations this is an older problem on the largest quadrilateral in a convex $m$-gon.
+There the answer for $m\ne9$ follows quickly from a lemma of Du and Ding (2008), and the value for hexagons is due to
+Ismailescu, Kim and Wang (2021). If $4$ divides $m$, the regular $m$-gon is not even a local minimum. For hexagons the
+answer is yes for point reflections, too, and only affine regular hexagons are optimal. For $m=4k+2$ the regular $m$-gon
+is best for translations and point reflections among all centrally symmetric polygons with at most $m$ vertices, by a
+theorem of L\'angi and Wang (2025). Without symmetry the cases $m=10,14,18,\dots$ remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+
+For a convex polygon $P$ in the plane let $\ctr(P)$, $c_0(P)$ and $c_1(P)$ be the largest value of
+\[
+  \frac{A(\conv(P\cup P'))}{A(P)},
+\]
+where $A$ is the area and $P'$ runs through the translates of $P$, through the images of $P$ under the reflections in
+points, and through its images under the reflections in lines, always under the condition that $P$ and $P'$ have a common
+point. G.Horv\'ath and L\'angi \cite{GL} introduced these numbers for convex bodies in $\RR^n$. The first two go back to
+Rogers and Shephard \cite{RS}. In the plane all three are at least $1+4/\pi=2.273\dots$, with equality only for ellipses
+in the first two cases and only for circles in the third \cite[Theorems 1, 3 and 4]{GL}.
+
+Let $P_m$ be a regular $m$-gon, and let $t_m$, $p_m$ and $l_m$ be the least values of $\ctr$, $c_0$ and $c_1$ over all convex
+$m$-gons. (We take the infimum, because convex $m$-gons can converge to a polygon with fewer vertices.) The last problem of
+\cite{GL}, which the survey \cite{G} repeats, asks whether
+\begin{equation}\label{eq:question}
+  t_m=\ctr(P_m),\qquad p_m=c_0(P_m),\qquad l_m=c_1(P_m)
+\end{equation}
+for every $m\ge3$, and whether $t_m$ and $p_m$ are attained only by affine regular $m$-gons and $l_m$, for $m\ne4$, only by
+regular $m$-gons. The authors proved \eqref{eq:question} for $t_3$, $t_4$, $t_5$, $p_3$, $p_4$, $p_5$, $l_3$ and $l_4$
+\cite[Theorem 5]{GL}.
+
+\subsection{The largest quadrilateral in a polygon}\label{sec:quad}
+
+For translations this is an older problem in other words. For a convex body $K$ in the plane let $A_4(K)$ be the area of a
+largest convex quadrilateral in $K$, where triangles count as degenerate quadrilaterals. Then
+\begin{equation}\label{eq:quad}
+  \ctr(K)=1+\frac{2A_4(K)}{A(K)} .
+\end{equation}
+Here is a proof. For a direction $u$ let $ab$ be a longest chord of $K$ in this direction, let $d_u$ be its length, and let
+$w_u$ be the distance between the two support lines of $K$ that are parallel to $u$. If $K$ meets its translate by a vector of
+the length $\ell$ in the direction $u$, then $\ell\le d_u$, and the convex hull of both has the area $A(K)+\ell w_u$. So
+$\ctr(K)=1+\max_ud_uw_u/A(K)$. Let $c$ and $c'$ be points of $K$ on the two support lines. The segment $cc'$ lies in $K$ and
+meets the line $ab$, and this line has only the segment $ab$ in common with $K$. So the segments $ab$ and $cc'$ meet, and
+$acbc'$ is a convex quadrilateral with the area $\frac12d_uw_u$. Conversely, a convex quadrilateral in $K$ with a diagonal in
+the direction $u$ has at most this area.
+
+So $t_m=1+2f_m(4)$, where $f_n(k)$ is the least share of the area that a largest convex $k$-gon in a convex $n$-gon can have.
+To find these numbers is Question~1 of Ismailescu, Kim and Wang \cite{IKW}, who ascribe it to Fleischer, Mehlhorn, Rote, Welzl
+and Yap \cite{FMRWY}. In this language the following was known. By a theorem of Sas \cite{Sas} of 1939 a largest quadrilateral
+in $K$ has at least the area $\frac2\pi A(K)$, with equality only for ellipses (quoted from \cite[Theorem~1.1]{IKW}). This is
+the bound $\ctr(K)\ge1+4/\pi$. Du and Ding \cite[Theorem~1]{DD08} proved $f_5(4)=\frac1{10}(5+\sqrt5)$, which gives the value of
+$t_5$ (\cite[Theorem~2.1]{IKW} also refers to \cite{DD06}). Ismailescu, Kim and Wang \cite[Theorem~3.2]{IKW} proved
+$f_6(4)=\frac23$, which means $t_6=\frac73$. For $m=5$ and $m=6$ the regular $m$-gon has the least share.
+
+Du and Ding \cite[Lemma~A]{DD08} also computed the share $r(n)$ that a largest quadrilateral has in the regular $n$-gon, and
+\eqref{eq:quad} says that $\ctr(P_n)=1+2r(n)$. Their Theorem~3 says that $\frac2\pi\le f_n(4)\le r(n)$ for $n\ge7$, and leaves
+open whether the regular $n$-gon has the least share. In most cases the lemma answers this. Since one can cut off small corners,
+$f_n(4)$ does not grow with $n$, and the answer is no for $n=m$ if $r(m')<r(m)$ for some $m'<m$. If $m\ge7$ is not of the form
+$4k+2$ and $m\ne9$, this is true for the largest $m'<m$ that has this form. Du and Ding do not draw this conclusion. It is the
+first inequality of Theorem~\ref{thm:no} below for these $m$. Du, Feng and Tan \cite[Lemma~1 and Theorem~3]{DFT} have the share of a
+largest $k$-gon in the regular $n$-gon and the corresponding bounds for every $k$, and also leave this open.
+
+\subsection{One octagon}
+
+Let $O$ be the octagon with the vertices $\pm(9,0)$, $\pm(6,6)$, $\pm(0,8)$ and $\pm(-6,6)$. Its area is $204$. The copy
+$O'=O+(18,0)$ touches $O$ in the point $(9,0)$. Since $O$ is symmetric about both coordinate axes, $O'$ is also the image of
+$O$ under the reflection in the point $(9,0)$ and under the reflection in the line $x=9$. The convex hull of both has the area
+$204+18\cdot16=492$, see Figure~\ref{fig:octagon}. We shall see in Section~\ref{sec:formulas} that no other copy gives more. So
+\[
+  \ctr(O)=c_0(O)=c_1(O)=\tfrac{492}{204}=\tfrac{41}{17}=2.4117\dots
+\]
+For the regular octagon all three numbers are $1+\sqrt2=2.4142\dots$ Hence all three equations \eqref{eq:question} are false
+for $m=8$. The octagon with the vertices $\pm(4,1)$, $\pm(2,4)$, $\pm(-2,4)$ and $\pm(-4,1)$ is better still. It has
+$\ctr=c_0=\frac{31}{13}=2.3846\dots$ and $c_1=\frac1{13}(22+\sqrt{85})=2.4015\dots$
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.27]
+\filldraw[fill=black!12,draw=black,thick] (-9,0)--(-6,-6)--(0,-8)--(18,-8)--(24,-6)--(27,0)--(24,6)--(18,8)--(0,8)--(-6,6)--cycle;
+\filldraw[fill=white,draw=black] (9,0)--(6,6)--(0,8)--(-6,6)--(-9,0)--(-6,-6)--(0,-8)--(6,-6)--cycle;
+\filldraw[fill=white,draw=black] (27,0)--(24,6)--(18,8)--(12,6)--(9,0)--(12,-6)--(18,-8)--(24,-6)--cycle;
+\draw[dashed] (9,-10)--(9,10);
+\fill (9,0) circle (0.3);
+\node at (0,0) {$O$};
+\node at (18,0) {$O'$};
+\end{tikzpicture}
+\caption{The octagon $O$, a touching copy $O'$ and their convex hull. The copy is a translate, the mirror image in the
+marked point and the mirror image in the dashed line at the same time.}\label{fig:octagon}
+\end{figure}
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:no}
+Let $m\ge7$ be an integer that is not of the form $4k+2$. Then
+\[
+  t_m<\ctr(P_m),\qquad p_m<c_0(P_m),\qquad l_m<c_1(P_m).
+\]
+\end{theorem}
+
+The proof of the last inequality for $m=9$, $13$, $17$, $21$ and $25$ uses five explicit polygons and a finite computation
+with whole numbers. The rest of the paper does not depend on a computer, except for some upper bounds in Table~\ref{tab:small}.
+For $m\ne9$ the first inequality is a short step from the lemma of Du and Ding, see Section~\ref{sec:quad}. New for translations are
+the case $m=9$ and the fact, shown in Section~\ref{sec:four}, that $P_m$ is not even a local minimum if $4$ divides $m$.
+For $m$ divisible by $4$ the first two inequalities also follow from a theorem of L\'angi and Wang \cite{LW}, as we explain
+below.
+
+\begin{theorem}\label{thm:six}
+We have $t_6=p_6=\frac73$. A convex hexagon $P$ satisfies $\ctr(P)=\frac73$ or $c_0(P)=\frac73$ if and only if it is affine
+regular.
+\end{theorem}
+
+By \eqref{eq:quad} the value of $t_6$ is the theorem of Ismailescu, Kim and Wang \cite[Theorem 3.2]{IKW}. The case of equality
+and the statements on $p_6$ and $c_0$ are ours.
+
+Except for the case of equality, the next theorem is a special case of a result of L\'angi and Wang on polygons in normed
+planes, public since July 2025 \cite[Theorem 5.1(4) in version 3, last item of Theorem 4.1 in version 1]{LW}. For a convex body $B=-B$ in the plane let $Q_n(B)$ be a
+polygon of largest area in $B$ with at most $n$ vertices, and let $I(B)$ be a parallelogram of largest area in $B$ with the
+center $0$. They show that for even $n\ge6$ the quotient $\mu_n(B)=2A(Q_n(B))/A(I(B))$ has its largest value for the affine
+regular $n'$-gons, where $n'$ is the largest number of the form $4k+2$ with $n'\le n$. If $K=-K$ is a polygon with at most
+$n$ vertices, then $Q_n(K)=K$, and \eqref{eq:sym} below says that $\ctr(K)=c_0(K)=1+4/\mu_n(K)$, because $A(I(K))$ is twice
+the largest determinant of two vertices of $K$.
+
+\begin{theorem}[L\'angi and Wang \cite{LW}, except for the case of equality]\label{thm:symmetric}
+Let $m=4k+2\ge6$, and let $K$ be a centrally symmetric convex polygon with at most $m$ vertices. Then
+$\ctr(K)=c_0(K)\ge\ctr(P_m)=c_0(P_m)$, with equality if and only if $K$ is an affine image of $P_m$.
+\end{theorem}
+
+We found this theorem before we knew \cite{LW}. Our proof in Section~\ref{sec:symmetric} is different from the one that is
+sketched there, and it also gives the case of equality. It uses the inequality of Meyer and Reisner \cite{MR} for the volume
+product of polygons. If $m\ge8$ is divisible by $4$, then for $n=m$ the result of L\'angi and Wang says that no centrally
+symmetric $m$-gon is better than $P_{m-2}$, and by Proposition~\ref{prop:regular} the regular $m$-gon is worse. With
+\eqref{eq:fewer} this gives $t_m<\ctr(P_m)$ and $p_m<c_0(P_m)$ for these $m$.
+
+So for translations and point reflections the first two equations \eqref{eq:question} are true for $m\le6$. They are false for
+all larger $m$ with the possible exception of $m=10,14,18,\dots$, and in these cases no centrally symmetric polygon is a
+counterexample. For line reflections the cases $m=5$, $6$, $10$, $14$, $18,\dots$ remain open.
+
+The numbers $4k+2$ play a special role for the following reason. By \cite[Theorem 2]{GL} all convex hulls of two touching
+translates of $K$ have the same area if and only if $\frac12(K-K)$ is bounded by a Radon curve. Regular $(4k+2)$-gons are
+such curves \cite{MS}, and for odd $m$ the polygon $P_m-P_m$ is a regular $2m$-gon. So $P_m$ has this property whenever $4$
+does not divide $m$. If $4$ divides $m$, the largest hull occurs only for the translations in the direction of a vertex, and
+this leaves room for the improvement in Section~\ref{sec:four}. If $m$ is odd, $P_m$ loses area against $\frac12(P_m-P_m)$. For
+$k\ge1$ and point reflections $P_{4k+2}$ is better than the next three regular polygons, and for translations as well, with
+the only exception of $P_9$.
+
+For Theorem~\ref{thm:six} we need that every convex hexagon has four vertices that span at least two thirds of its area. This is
+the theorem of Ismailescu, Kim and Wang \cite{IKW} in its original form. We give another proof, which also settles the case of equality.
+
+\section{Two formulas}\label{sec:formulas}
+
+We write $\det(a,b)$ for the determinant of two vectors and $R$ for the rotation by $90^\circ$ counterclockwise. So
+$\det(a,b)=\langle Ra,b\rangle$.
+
+\begin{lemma}\label{lem:formulas}
+Let $P$ be a convex polygon. Then
+\begin{equation}\label{eq:tr}
+  \ctr(P)=1+\frac1{A(P)}\max\{\det(u,v):u,v\in P-P\},
+\end{equation}
+and the maximum is attained at vertices of $P-P$. If $P=-P$, then
+\begin{equation}\label{eq:sym}
+  \ctr(P)=c_0(P)=1+\frac4{A(P)}\max_{a,b}\det(a,b),\qquad
+  c_1(P)=1+\frac2{A(P)}\max_{a,b}\bigl(|a||b|+\det(a,b)\bigr),
+\end{equation}
+where $a$ and $b$ run through the vertices of $P$.
+\end{lemma}
+
+\begin{proof}
+The polygons $P$ and $P+u$ meet if and only if $u\in P-P$. Their hull is the union of the segments from $z$ to $z+u$ with
+$z\in P$. Its area is $A(P)+|u|w$, where $w$ is the width of $P$ perpendicular to $u$, and $|u|w$ is the maximum of
+$\det(u,v)$ over $v\in P-P$. This proves \eqref{eq:tr}. The maximum is attained at vertices, since the determinant is linear in
+$u$ and in $v$.
+
+Let $P=-P$. Then $P-P=2P$, and the image of $P$ under the reflection in $z$ is $2z-P=P+2z$. This gives the statement about $\ctr$
+and $c_0$. For $c_1$ let $L$ be a line that meets $P$. If we move $L$ parallel to itself, the image $P'$ is translated, and the
+area of $\conv(P\cup P')$ is a convex function of the position of $L$, by a theorem of F\'ary and R\'edei \cite{FR}. So we may
+assume that $L$ touches $P$. Let $e$ be a unit normal of $L$, let $w(e)$ be the width of $P$ in the direction $e$, and let
+$L_-$ be the other line parallel to $L$ that touches $P$. The two hulls that belong to $L$ and $L_-$ have together the area
+$2A(P)+2w(e)w(Re)$ \cite[proof of Theorem 4]{GL}. Indeed, $L$ cuts the first hull into two congruent halves. One of them consists of $P$ and of the
+region between $P$ and $L$ inside the strip that is bounded by the two lines perpendicular to $L$ that touch $P$. The same is true for $L_-$, and $P$ and the
+two regions fill a rectangle with the sides $w(e)$ and $w(Re)$. Since $P=-P$, the two hulls are congruent, and each has the area $A(P)+w(e)w(Re)$. Now
+\[
+  w(e)w(Re)=4\max_a\langle a,e\rangle\max_b\langle b,Re\rangle ,
+\]
+and for fixed $a$ and $b$ the maximum of $\langle a,e\rangle\langle b,Re\rangle=\langle a,e\rangle\langle R^{-1}b,e\rangle$ over
+all unit vectors $e$ is $\frac12(|a||b|+\langle a,R^{-1}b\rangle)=\frac12(|a||b|+\det(a,b))$.
+\end{proof}
+
+For the octagon $O$ the largest determinant of two vertices is $72$, for $(9,0)$ and $(0,8)$ and for $(6,6)$ and $(-6,6)$. In both
+cases the vectors are perpendicular, and $|a||b|+\det(a,b)=144$. For all other pairs this sum is at most
+$54\sqrt2+54<131$. So \eqref{eq:sym} gives $1+\frac{288}{204}=\frac{41}{17}$ for all three numbers.
+The second octagon has the area $52$ and the largest determinant $18$, for $(4,1)$ and $(-2,4)$, and there also
+$|a||b|+\det(a,b)=\sqrt{340}+18$ is largest.
+
+\section{Regular polygons}\label{sec:regular}
+
+\begin{proposition}\label{prop:regular}
+Let $m\ge3$, $x=\pi/m$ and $\sigma=\sin(x/2)$.
+\begin{enumerate}
+\item[(a)] If $m=4k$, then $\ctr(P_m)=c_0(P_m)=c_1(P_m)=1+\dfrac8{m\sin2x}$.
+\item[(b)] If $m=4k+2$, then $\ctr(P_m)=c_0(P_m)=1+\dfrac4{m\sin x}$ and $c_1(P_m)=1+\dfrac2{m\tan(x/2)\cos x}$.
+\item[(c)] If $m$ is odd, then
+\[
+  \ctr(P_m)=1+\frac{2(1-\sigma^2)}{m\sigma\cos x},\qquad c_1(P_m)\ge c_0(P_m)=1+\frac{2(1+\varepsilon\sigma^3)}{m\sigma\cos x},
+\]
+where $\varepsilon=1$ for $m=4k+3$ and $\varepsilon=-1$ for $m=4k+1$.
+\end{enumerate}
+In particular $c_0(P_m)\ge\ctr(P_m)$ for all $m$.
+\end{proposition}
+
+By \eqref{eq:quad} the formulas for $\ctr$ are those of Du and Ding \cite[Lemma~A]{DD08} for largest quadrilaterals. We include a
+short proof.
+
+\begin{proof}
+Let $P_m$ have the circumradius $1$. Its area is $\frac m2\sin2x=2m\sigma\cos(x/2)\cos x$. The angles between two vertices are the
+multiples of $2x$. If $m$ is even, $P_m$ is centrally symmetric. The largest sine of a multiple of $2x$ is $1$ if $m=4k$ and
+$\cos x$ if $m=4k+2$. So (a) and (b) follow from \eqref{eq:sym}, with $1+\cos x=2\cos^2(x/2)$.
+
+Let $m$ be odd. The sides of $P_m-P_m$ are parallel to those of $P_m$ and of $-P_m$, and they have the length $2\sin x$. So $P_m-P_m$
+is a regular $2m$-gon with the circumradius $\sin x/\sin(x/2)=2\cos(x/2)$. Since $2m$ is of the form $4k+2$, the largest
+determinant of two vertices is $4\cos^2(x/2)\cos(x/2)$, and \eqref{eq:tr} gives $\ctr(P_m)$.
+
+For $c_0$ we note that the area of $\conv(P\cup(2z-P))$ is a convex function of $z$, again by \cite{FR}. So its maximum over
+$z\in P_m$ is attained at a vertex, and by symmetry at every vertex. We put this vertex at the origin and the center of $P_m$ at
+$(0,1)$. The vertices are $v_j=(\sin2jx,1-\cos2jx)$. The first coordinate is largest for $j=(m+\varepsilon)/4$, where
+$2jx=\frac\pi2+\varepsilon\frac x2$ and $v_j=(X,Y)$ with $X=\cos(x/2)$ and $Y=1+\varepsilon\sigma$. The polygon $P_m$ lies above the
+horizontal axis and $-P_m$ below it. Their hull consists of both polygons and of four congruent regions. One of them is bounded by the
+horizontal axis, the vertical line through $v_j$ and the path $v_0v_1\dots v_j$. Together with the $j$ triangles that the center spans
+with the sides of this path it fills the trapezoid with the corners $(0,0)$, $(X,0)$, $(X,Y)$ and $(0,1)$. So its area is
+$\frac12X(1+Y)-\frac j2\sin2x$. With $A=A(P_m)$ and $2j\sin2x=(1+\frac\varepsilon m)A$ we get
+\[
+  c_0(P_m)=2+\frac{2X(1+Y)-2j\sin2x}{A}=1-\frac\varepsilon m+\frac{2+\varepsilon\sigma}{m\sigma\cos x}
+  =1+\frac{2+\varepsilon\sigma(1-\cos x)}{m\sigma\cos x},
+\]
+and $1-\cos x=2\sigma^2$. The reflection in the horizontal axis also maps $P_m$ to $-P_m$, because $P_m$ is symmetric about the
+vertical axis. Hence $c_1(P_m)\ge c_0(P_m)$. The last statement holds because $1\pm\sigma^3\ge1-\sigma^2$.
+\end{proof}
+
+In (c) there seems to be equality, $c_1(P_m)=c_0(P_m)$. The programs of Section~\ref{sec:programs} find it numerically for odd $m\le25$, and the proofs do not use it.
+
+\section{Better polygons}
+
+\subsection{Multiples of four}\label{sec:four}
+
+Let $m=4n\ge8$ and $x=\pi/m$, and let $v_j=(\cos2jx,\sin2jx)$ be the vertices of $P_m$. Then $v_{j+n}=Rv_j$. We choose a number
+$\lambda$ with $1<\lambda\le1/\cos^2x$ and replace the vertices $\pm v_0$ by $\pm\lambda v_0$ and the vertices $\pm v_n$ by
+$\pm\lambda^{-1}v_n$. Let $P^\lambda$ be the new polygon. (For $m=8$ and $\lambda=\frac34\sqrt2$ it is similar to the octagon $O$.)
+
+\emph{$P^\lambda$ is a convex $m$-gon.} The central angle between neighboring vertices is $2x$. If three consecutive vertices have the distances
+$\rho_1,\rho_2,\rho_3$ from the center, then the corner in the middle is convex if and only if
+$\rho_1^{-1}+\rho_3^{-1}>2\rho_2^{-1}\cos2x$. The inverse distances are $\lambda$ for $\pm\lambda^{-1}v_n$, $\lambda^{-1}$ for $\pm\lambda v_0$ and $1$ for all
+other vertices. For the vertices $\pm\lambda^{-1}v_n$ the condition is $2>2\lambda\cos2x$, which is true because $\cos2x<\cos^2x$. For all other
+vertices the left side is at least $1+\lambda^{-1}\ge1+\cos^2x$ and the right side at most $2\cos2x=4\cos^2x-2$, which is smaller.
+
+\emph{Its area is larger than $A(P_m)$.} Of the $m$ triangles that the center spans with the sides, four are multiplied by
+$\lambda$ and four by $\lambda^{-1}$. So $A(P^\lambda)=A(P_m)+2\sin2x\,(\lambda+\lambda^{-1}-2)$.
+
+\emph{We have $|a||b|+\det(a,b)\le2$ for all vertices $a,b$ of $P^\lambda$.} Let $\gamma$ be the angle from $a$ to $b$, so that the left side is
+$|a||b|(1+\sin\gamma)$. If $\gamma=90^\circ$, then $|a||b|=1$ by construction. Otherwise $\sin\gamma\le\cos2x$, and the left side is at most
+$2|a||b|\cos^2x$. This is at most $2\lambda\cos^2x\le2$ if $|a||b|\le\lambda$. In the only other case both $a$ and $b$ are
+$\pm\lambda v_0$. Then $\sin\gamma=0$ and $|a||b|=\lambda^2\le\cos^{-4}(\pi/8)<2$.
+
+Since $\det(a,b)\le|a||b|$, formula \eqref{eq:sym} and Proposition~\ref{prop:regular}(a) give
+\[
+  \ctr(P^\lambda)=c_0(P^\lambda)\le c_1(P^\lambda)\le1+\frac4{A(P^\lambda)}<1+\frac4{A(P_m)}=\ctr(P_m)=c_0(P_m)=c_1(P_m).
+\]
+This proves Theorem~\ref{thm:no} for $m=4n$. For $\lambda\to1$ the polygons $P^\lambda$ converge to $P_m$. So $P_m$ is not even a
+local minimum of any of the three numbers.
+
+\subsection{Odd numbers: translations and point reflections}
+
+Let $k<m$. If we cut off small corners of $P_k$ until there are $m$ vertices, we get convex $m$-gons that converge to $P_k$. The
+three numbers depend continuously on the polygon. Hence
+\begin{equation}\label{eq:fewer}
+  t_m\le\ctr(P_k),\qquad p_m\le c_0(P_k),\qquad l_m\le c_1(P_k)\qquad(k<m).
+\end{equation}
+
+Let $m\ge7$ be odd, and let $k$ be the largest number of the form $4i+2$ below $m$. So $k=m-1$ if $m=4i+3$, and $k=m-3$ if
+$m=4i+1$. We put $x=\pi/m$ and $y=\pi/k$. By Proposition~\ref{prop:regular} the inequality $\ctr(P_k)<\ctr(P_m)$ is equivalent to
+\begin{equation}\label{eq:trcompare}
+  \frac{\sin(x/2)}{x/2}\Bigl(1-\tan^2\frac x2\Bigr)<\frac{\sin y}y,
+\end{equation}
+since $\cos x/\cos^2(x/2)=1-\tan^2(x/2)$. The left side is at most
+$(1-\frac{x^2}{24}+\frac{x^4}{1920})(1-\frac{x^2}4)<1-\frac{7x^2}{24}+\frac{7x^4}{640}$, and the right side is at least $1-\frac{y^2}6$. So it is
+enough that
+\[
+  \Bigl(\frac mk\Bigr)^2=\Bigl(\frac yx\Bigr)^2<\frac74-\frac{21}{320}x^2 .
+\]
+The right side is larger than $1.73$, because $x\le\pi/7$. The left side is at most $(\frac76)^2<1.37$ for $m=4i+3$, and at most
+$(\frac{13}{10})^2=1.69$ for $m=4i+1\ge13$. Thus $t_m\le\ctr(P_k)<\ctr(P_m)$ and
+$p_m\le c_0(P_k)=\ctr(P_k)<\ctr(P_m)\le c_0(P_m)$ for all odd $m\ge7$ except $m=9$.
+
+For $m=9$ and point reflections we have $p_9\le c_0(P_6)=\frac73<2.354<c_0(P_9)$. For translations $P_6$ is not good enough. Let $N$ be the
+$9$-gon with the vertices
+\[
+  (-2,-4),\ (0,-5),\ (3,-2),\ (3,3),\ (2,4),\ (0,5),\ (-2,3),\ (-3,1),\ (-3,-3).
+\]
+Its area is $\frac{91}2$. The polygon $N-N$ is the decagon with the vertices $\pm(6,6)$, $\pm(4,8)$, $\pm(0,10)$, $\pm(-5,5)$ and
+$\pm(-6,3)$, and the largest determinant of two of these is $60$. By \eqref{eq:tr} we have
+$t_9\le\ctr(N)=1+\frac{120}{91}<2.319<2.320<\ctr(P_9)$.
+
+\subsection{Odd numbers: line reflections}\label{sec:lines}
+
+Let $m$, $k$, $x$ and $y$ be as before. By Proposition~\ref{prop:regular} the inequality $c_1(P_k)<c_1(P_m)$ follows from
+\begin{equation}\label{eq:linecompare}
+  \frac{\sin(x/2)}{x/2}\cos x<(1+\varepsilon\sigma^3)\,\frac{\tan(y/2)}{y/2}\cos y .
+\end{equation}
+The left side is at most $(1-\frac{x^2}{24}+\frac{x^4}{1920})(1-\frac{x^2}2+\frac{x^4}{24})<1-\frac{13x^2}{24}+\frac{121x^4}{1920}$. On the right we use
+$\frac{\tan(y/2)}{y/2}\cos y\ge(1+\frac{y^2}{12})(1-\frac{y^2}2)=1-\frac{5y^2}{12}-\frac{y^4}{24}$.
+
+Let $m=4i+3\ge11$. Then $\varepsilon=1$ and $y\le1.1x$, and \eqref{eq:linecompare} follows from
+$\frac{5y^2}{12}+\frac{y^4}{24}+\frac{121x^4}{1920}\le(0.505+0.125x^2)x^2<\frac{13x^2}{24}$. For $m=7$ we compare the numbers directly:
+$c_1(P_6)=\frac53+\frac49\sqrt3<2.437<2.440<c_1(P_7)$.
+
+Let $m=4i+1\ge29$. Then $\varepsilon=-1$, $\sigma^3\le\frac{x^3}8$ and $y\le\frac{29}{26}x$, and \eqref{eq:linecompare} follows from
+\[
+  \frac{x^3}8+\frac{5y^2}{12}+\frac{y^4}{24}+\frac{121x^4}{1920}\le\Bigl(0.519+\frac x8+0.13x^2\Bigr)x^2<0.535x^2<\frac{13x^2}{24},
+\]
+where we used $x\le\pi/29<0.109$. In all these cases $l_m\le c_1(P_k)<c_1(P_m)$.
+
+There remain the numbers $m=9$, $13$, $17$, $21$ and $25$, for which $c_1(P_k)>c_0(P_m)$. A computer search found convex $m$-gons $Z_m$ with whole
+coordinates and the following bounds.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$m$ & 9 & 13 & 17 & 21 & 25\\
+\midrule
+$c_1(Z_m)$ is at most & 2.35453 & 2.31152 & 2.29572 & 2.28774 & 2.28336\\
+$c_1(P_m)$ is at least & 2.35472 & 2.31223 & 2.29612 & 2.28828 & 2.28388\\
+\bottomrule
+\end{tabular}
+\end{center}
+The vertices of $Z_9$ are $(0,467)$, $(\pm287,392)$, $(\pm483,52)$, $(\pm406,-232)$ and $(\pm194,-445)$. Those of the other polygons are in the ancillary file
+\file{polygons.json}. The second line of the table comes from Proposition~\ref{prop:regular}. The first line
+is a finite computation. Let $L$ be a line that touches a convex polygon $Z$, and let $d$ be a vector normal to $L$. As long as the vertex on $L$ and
+the two extreme vertices in the direction of $L$ do not change, the area of the hull is $\alpha+\beta(d)/|d|^2$ with a constant $\alpha$ and a quadratic form
+$\beta$, both rational. So $c_1(Z)\le B$ says that finitely many quadratic forms in two variables with rational coefficients are nonnegative, each on
+the cone between two rational vectors. This can be decided without rounding. This completes the proof of Theorem~\ref{thm:no}. \qed
+
+\section{Hexagons}\label{sec:six}
+
+\begin{lemma}\label{lem:compare}
+We have $c_0(K)\ge\ctr(K)$ for every convex polygon $K$.
+\end{lemma}
+
+\begin{proof}
+Let $K+u$ be a translate that meets $K$ and for which the hull has the largest area. Then $u=b-a$ with $a,b\in K$, and the segment $ab$ is a longest chord of
+$K$ in its direction. So $K$ and $K+u$ have no common interior points, and a line through $b$ separates them. This line and its parallel through $a$ both touch
+$K$. After an area preserving affine map we have $a=(0,0)$ and $b=(d,0)$, and $K$ lies in the strip between the lines $x=0$ and $x=d$. Let $(s,h)$ and $(s',-h')$ with $h,h'\ge0$ be a highest and a lowest point of $K$. The area of
+$\conv(K\cup(K+u))$ is $A(K)+d(h+h')$.
+
+Let $K_+$ and $K_-$ be the parts of $K$ above and below the horizontal axis. The hull of $K$ and $2b-K$ is symmetric about $b$. So half
+of its area lies above the axis. There it contains the part of $K_+$ with $x\le s$, the trapezoid between the axis and the segment from $(s,h)$ to
+$(2d-s',h')$, and the image of the part of $K_-$ with $x\le s'$. In the same way, the half of the hull of $K$ and $2a-K$ above the axis contains the
+part of $K_+$ with $x\ge s$, the trapezoid between the axis and the segment from $(-s',h')$ to $(s,h)$, and the image of the part of $K_-$ with
+$x\ge s'$. The trapezoids have the areas $\frac12(2d-s-s')(h+h')$ and $\frac12(s+s')(h+h')$. All these pieces have together the area $A(K)+d(h+h')$. So the larger one of the
+two halves has at least half of this area, and the whole hull has at least the area $A(K)+d(h+h')$.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+Every convex hexagon $P$ has four vertices that span a quadrilateral of area at least $\frac23A(P)$. If no four vertices span a larger one, then $P$ is
+affine regular.
+\end{lemma}
+
+The first statement is \cite[Theorem 3.2]{IKW}.
+
+\begin{proof}
+Let $a_1a_2a_3a_4$ be a largest quadrilateral spanned by vertices of $P$, in counterclockwise order. We write $[\dots]$ for twice the area of
+a polygon. For a convex quadrilateral this is the determinant of its diagonals. By an affine map we achieve that the diagonals $a_1a_3$ and
+$a_2a_4$ are perpendicular and have the length $1$, say
+\[
+  a_1=(-p,0),\quad a_3=(p',0),\quad a_2=(0,-q),\quad a_4=(0,q'),\qquad p+p'=q+q'=1 .
+\]
+Then $[a_1a_2a_3a_4]=1$, and $[Q]\le1$ for every quadrilateral $Q$ that is spanned by vertices of $P$. We show that $[P]\le\frac32$, with equality only
+if $P$ is affine regular. See Figure~\ref{fig:hexagon}.
+
+Let $b=(-x,-y)$ be another vertex, between $a_1$ and $a_2$. By convexity $x,y\ge0$. From $[ba_2a_3a_4]=p'+x\le1$ and
+$[a_1ba_3a_4]=q'+y\le1$ we get $x\le p$ and $y\le q$. Let $e=[a_1ba_2]=py+qx-pq$. Then $e\le pq$, and $[a_1ba_2a_3]=q+e\le1$ and $[a_4a_1ba_2]=p+e\le1$ give
+\begin{equation}\label{eq:ear}
+  e\le\min(p',q').
+\end{equation}
+The same holds with the obvious changes for vertices between $a_2$ and $a_3$ and so on. Up to the names of the vertices there are three cases.
+
+\emph{Case 1: both other vertices lie between $a_1$ and $a_2$.} They lie in the triangle with the corners $a_1$, $a_2$ and $(-p,-q)$, and they do not
+fill it. So $[P]<1+pq$, and we are done if $pq\le\frac12$. Let $pq>\frac12$ and $n=1-\max(p,q)$. By \eqref{eq:ear} both vertices lie in the part of the
+triangle where $e\le n$. This is a trapezoid, and twice its area is $pq-(pq-n)^2/(pq)=2n-n^2/(pq)<2n-n^2$. So
+$[P]<1+2n-n^2=2-\max(p,q)^2\le2-pq<\frac32$.
+
+\emph{Case 2: the other vertices are $b$, between $a_1$ and $a_2$, and $c=(z,v)$, between $a_3$ and $a_4$.} Here $0\le z\le p'$ and $0\le v\le q'$, and
+$e'=[a_3ca_4]=p'v+q'z-p'q'\le p'q'$. From $[a_1ba_2c]\le1$ and $[a_3ca_4b]\le1$ we get
+\begin{equation}\label{eq:opposite}
+  p(y+v)+q(x+z)\le1,\qquad p'(y+v)+q'(x+z)\le1 .
+\end{equation}
+Let $s=p-\frac12$ and $t=q-\frac12$. If $st\le0$, then $e+e'\le pq+p'q'=\frac12+2st\le\frac12$. If $s,t>0$, then the first inequality in
+\eqref{eq:opposite} gives
+\[
+  e+e'=p(y+v)+q(x+z)-2sv-2tz-pq-p'q'\le\tfrac12-2st-2sv-2tz<\tfrac12 ,
+\]
+and for $s,t<0$ the second one gives $e+e'<\frac12$ in the same way. So $[P]=1+e+e'\le\frac32$. In the case of equality we have $st=0$, $e=pq$ and
+$e'=p'q'$. Then $(x,y)=(p,q)$ and $(z,v)=(p',q')$, and \eqref{eq:opposite} says $p+q\le1$ and $p'+q'\le1$. So $p+q=1$, and with $st=0$ we get
+$p=q=\frac12$. Then $P$ has the vertices $\pm(\frac12,0)$, $\pm(0,\frac12)$ and $\pm(\frac12,\frac12)$, and it is affine regular.
+
+\emph{Case 3: the other vertices are $b$, between $a_1$ and $a_2$, and $c=(z,-v)$, between $a_2$ and $a_3$.} Here $0\le z\le p'$ and $0\le v\le q$, and
+$e'=[a_2ca_3]=p'v+qz-p'q$. We assume that $e+e'\ge\frac12$, that is $[P]\ge\frac32$, and show that $P$ is affine regular and $e+e'=\frac12$. Let
+\[
+  k=q-\tfrac12,\quad r=q-y,\quad r'=q-v,\quad g=p-x,\quad g'=p'-z .
+\]
+The last four numbers are not negative, and $e+e'=q-pr-p'r'-q(g+g')$. So our assumption is
+\begin{equation}\label{eq:L}
+  pr+p'r'+q(g+g')\le k .
+\end{equation}
+In particular $k\ge0$, that is $q\ge\frac12$. The inequality $[a_1bca_3]=(p+z)y+(p'+x)v\le1$ becomes
+$zr+xr'\ge2k-pr-p'r'-q(g+g')$ when we insert $y=q-r$, $v=q-r'$ and $x+z=1-g-g'$. The right side is at least $k$ by \eqref{eq:L}. Since $z\le p'$ and $x\le p$, we get
+\begin{equation}\label{eq:M}
+  p'r+pr'\ge k .
+\end{equation}
+By a reflection in the vertical axis we can achieve that $p>\frac12$, or that $p=\frac12$ and $r'\ge r$. Then
+\begin{equation}\label{eq:K}
+  r'\ge k,\qquad q(g+g')\le(2p-1)r' .
+\end{equation}
+For $p=\frac12$ the first inequality is clear from \eqref{eq:M}. For $p>\frac12$ we subtract $p'$ times \eqref{eq:L} from $p$ times \eqref{eq:M} and use
+$p^2-p'^2=p-p'$. The second one is the difference of \eqref{eq:L} and \eqref{eq:M}, with $r\ge0$.
+
+By \eqref{eq:ear} we have $e\le q'=\frac12-k$ and $e\le p'$. Hence $e'\ge\frac12-e$ is at least $k$ and at least $p-\frac12$. On the other hand
+$e'=p'(q-r')-qg'\le p'(q-r')\le\frac12p'$, because $q-r'\le q-k=\frac12$. So
+\begin{equation}\label{eq:A}
+  k\le p'(k+\tfrac12-r'),\qquad p\le\tfrac23 .
+\end{equation}
+Finally, $[a_1bca_4]=(p+z)(q'+y)+xv\le1$ says that $(1-g')(1-r)+(p-g)(q-r')\le1$. So
+$r\ge(p-g)(q-r')-g'\ge p(q-r')-g-g'$, since $0\le q-r'\le1$. We insert this into \eqref{eq:L} and get
+\[
+  k\ge p^2(q-r')+p'r'-(p-q)(g+g') .
+\]
+Here $(p-q)(g+g')\le(2p-1)^2r'$. This is clear for $p\le q$. For $p>q$ it follows from \eqref{eq:K} and $\frac{p-q}q\le2p-1$, which is true because
+$q\ge\frac12$. Since $p'-p^2-(2p-1)^2=p(3-5p)$, we arrive at
+\begin{equation}\label{eq:F}
+  F(k,r')\ge0,\qquad F(k,r')=k-p^2\bigl(k+\tfrac12\bigr)-p(3-5p)\,r' .
+\end{equation}
+By \eqref{eq:K} and \eqref{eq:A} the point $(k,r')$ satisfies $0\le k\le r'$ and $k\le p'(k+\frac12-r')$. These inequalities describe the triangle with
+the corners $(0,0)$, $(0,\frac12)$ and $(\frac12p',\frac12p')$. The function $F$ is linear, and its values at the corners are
+\[
+  -\tfrac12p^2,\qquad-\tfrac12p(3-4p),\qquad\tfrac12\bigl((1-p)^4-p^4\bigr).
+\]
+Since $\frac12\le p\le\frac23$, the first two are negative. The third is negative for $p>\frac12$, and it is $0$ for $p=\frac12$. So
+\eqref{eq:F} is possible only for $p=\frac12$ and $k=r'=\frac14$. Then $q=\frac34$, and \eqref{eq:L} and \eqref{eq:M} give $g=g'=0$ and $r=\frac14$.
+The vertices of $P$ are $(-\frac12,0)$, $(-\frac12,-\frac12)$, $(0,-\frac34)$, $(\frac12,-\frac12)$, $(\frac12,0)$ and $(0,\frac14)$. This is an affine regular
+hexagon with $[P]=\frac32$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.2]
+\draw (-0.5,0)--(0.5,0) (0,-0.62)--(0,0.38);
+\draw[thick] (-0.5,0)--(-0.4,-0.42)--(0,-0.62)--(0.5,0)--(0.36,0.27)--(0,0.38)--cycle;
+\draw[dashed] (-0.5,0)--(0,-0.62) (0.5,0)--(0,0.38);
+\node[left] at (-0.5,0) {$a_1$}; \node[below left] at (-0.4,-0.42) {$b$}; \node[below] at (0,-0.62) {$a_2$};
+\node[right] at (0.5,0) {$a_3$}; \node[above right] at (0.36,0.27) {$c$}; \node[above] at (0,0.38) {$a_4$};
+\begin{scope}[shift={(1.7,0)}]
+\draw (-0.55,0)--(0.45,0) (0,-0.7)--(0,0.3);
+\draw[thick] (-0.55,0)--(-0.5,-0.43)--(0,-0.7)--(0.41,-0.42)--(0.45,0)--(0,0.3)--cycle;
+\draw[dashed] (-0.55,0)--(0,-0.7)--(0.45,0);
+\node[left] at (-0.55,0) {$a_1$}; \node[below left] at (-0.5,-0.43) {$b$}; \node[below] at (0,-0.7) {$a_2$};
+\node[right] at (0.45,0) {$a_3$}; \node[below right] at (0.41,-0.42) {$c$}; \node[above] at (0,0.3) {$a_4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Cases 2 and 3 in the proof of Lemma~\ref{lem:four}.}\label{fig:hexagon}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+Let $P$ be a convex hexagon. The diagonals of a quadrilateral spanned by vertices of $P$ are vectors in $P-P$, and their determinant is twice its area. So
+\eqref{eq:tr} and Lemma~\ref{lem:four} give $\ctr(P)\ge1+2\cdot\frac23=\frac73$, with equality only if $P$ is affine regular. By
+Lemma~\ref{lem:compare} the same is true for $c_0(P)$. Proposition~\ref{prop:regular} gives $\ctr(P_6)=c_0(P_6)=\frac73$, and both numbers do not change
+under affine maps.
+\end{proof}
+
+\section{Centrally symmetric polygons}\label{sec:symmetric}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetric}]
+We may assume that $K=-K$. Let $M$ be the largest value of $\det(a,b)=\langle Ra,b\rangle$ for $a,b\in K$, and let $K^\circ$ be the polar body of $K$. Then
+$K\subset M(RK)^\circ$ and therefore $A(K)\le M^2A(K^\circ)$. Meyer and Reisner proved that among all polygons with at most $m$ vertices the volume
+product, which is $A(K)A(K^\circ)$ for $K=-K$, is largest for the affine images of $P_m$ and only for them \cite{MR}, see also \cite[Theorem 4.1]{AFZ}. For
+$P_m$ it is $\frac m2\sin\frac{2\pi}m\cdot m\tan\frac\pi m=m^2\sin^2\frac\pi m$. Hence
+\[
+  A(K)^2\le M^2A(K)A(K^\circ)\le M^2m^2\sin^2\frac\pi m ,
+\]
+and \eqref{eq:sym} gives $\ctr(K)=c_0(K)=1+4M/A(K)\ge1+4/(m\sin\frac\pi m)$. This is the value for $P_m$ by Proposition~\ref{prop:regular}(b). If
+there is equality, then $K$ is an affine image of $P_m$.
+\end{proof}
+
+This is the argument that G.Horv\'ath and L\'angi use for convex bodies in the plane \cite[Section 2]{GL}, with the inequality for polygons in the place of the
+inequality of Blaschke and Santal\'o.
+
+\section{The number \texorpdfstring{$p_5$}{p5}}
+
+In the arXiv version of \cite[Theorem 5]{GL} and in \cite{G} the value of $p_5$ is given as $2+\frac45\sin\frac\pi5=2.470\dots$ Proposition~\ref{prop:regular} gives
+$c_0(P_5)=2+\frac85\sin^2\frac\pi5=3-\frac1{\sqrt5}=2.5527\dots$, so there is a small slip in the number. It matters in one place only, Case 2 of the proof, where the
+number has to be smaller than $\frac52$. With the correct number the three inequalities of this case no longer contradict each other, and the case only gives
+$c_0(P)\ge\frac52$. The theorem itself is right: affine regular pentagons are the only optimal ones, with the corrected value. Here is a proof without cases.
+
+\begin{proposition}\label{prop:five}
+Every convex pentagon $P$ satisfies $c_0(P)\ge3-\frac1{\sqrt5}$, with equality only for affine regular pentagons.
+\end{proposition}
+
+\begin{proof}
+Let $a_1,\dots,a_5$ be the vertices in cyclic order, $S$ the area of $P$ and $A_i$ the area of the triangle $a_{i-1}a_ia_{i+1}$. The hull of $P$ and $2a_i-P$ contains
+the triangle with the corners $a_{i-1}$, $a_i$, $2a_i-a_{i+1}$ and the one with the corners $a_{i+1}$, $a_i$, $2a_i-a_{i-1}$. Both have the area $A_i$, and they lie in the two angles
+between $P$ and $2a_i-P$. So $c_0(P)\ge2+2A_i/S$ for all $i$. Let $\mu$ be the largest $A_i$, and let $\omega=\frac12(5+\sqrt5)$. We have to show that
+$S\le\omega\mu$. A formula of Gauss \cite{SVV} says that
+\[
+  S^2-S\sum_{i=1}^5A_i+\sum_{i=1}^5A_iA_{i+1}=0 .
+\]
+Suppose that $S\ge\omega\mu$. The left side is linear in every $A_i$ with the slope $A_{i-1}+A_{i+1}-S\le2\mu-\omega\mu<0$. So it does not increase if we replace the numbers
+$A_i$ one after the other by $\mu$. Hence $0\ge S^2-5\mu S+5\mu^2=(S-\omega\mu)(S-(5-\omega)\mu)\ge0$. So $S=\omega\mu$, and all $A_i$ are equal to $\mu$. Then the side
+$a_ia_{i+1}$ is parallel to the diagonal $a_{i-1}a_{i+2}$ for every $i$. If we put $a_1=(0,0)$, $a_2=(1,0)$ and $a_5=(0,1)$ by an affine map, this gives $a_3=(\varphi,1)$ and
+$a_4=(1,\varphi)$ with $\varphi^2=\varphi+1$. So $P$ is affine regular. The bound for $c_0(P)$ is $2+2/\omega=3-\frac1{\sqrt5}$.
+\end{proof}
+
+\section{Small numbers of vertices and open questions}
+
+Table~\ref{tab:small} shows the numbers of the regular polygons and the best upper bounds that we know for $t_m$, $p_m$ and $l_m$. The bounds that
+are not numbers of regular polygons belong to explicit polygons in the file \file{polygons.json}. They come from a numerical search with random starts, and we do
+not claim that they are optimal.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccccc}
+\toprule
+$m$ & $\ctr(P_m)$ & $t_m$ & $c_0(P_m)$ & $p_m$ & $c_1(P_m)$ & $l_m$\\
+\midrule
+3 & 3 & $=3$ & 4 & $=4$ & 4 & $=4$\\
+4 & 3 & $=3$ & 3 & $=3$ & 3 & $=3$\\
+5 & 2.4472 & $=2.4472$ & 2.5528 & $=2.5528$ & 2.5528 & $-$\\
+6 & 2.3333 & $=7/3$ & 2.3333 & $=7/3$ & 2.4365 & $-$\\
+7 & 2.3546 & $\le7/3$ & 2.4408 & $\le7/3$ & 2.4408 & $\le2.4193$\\
+8 & 2.4142 & $\le2.3275$ & 2.4142 & $\le7/3$ & 2.4142 & $\le2.3889$\\
+9 & 2.3208 & $\le2.3176$ & 2.3547 & $\le7/3$ & 2.3547 & $\le2.3546$\\
+10 & 2.2944 & $-$ & 2.2944 & $-$ & 2.3277 & $-$\\
+11 & 2.3045 & $\le2.2945$ & 2.3353 & $\le2.2945$ & 2.3353 & $\le2.3255$\\
+12 & 2.3333 & $\le2.2945$ & 2.3333 & $\le2.2945$ & 2.3333 & $\le2.3187$\\
+13 & 2.2954 & $\le2.2945$ & 2.3122 & $\le2.2945$ & 2.3122 & $\le2.3116$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Regular polygons, rounded, and upper bounds. The equations for $m\le5$ are from \cite{GL}, those for $m=6$ from Theorem~\ref{thm:six}, the first of them already from
+\cite{IKW} by \eqref{eq:quad}. For $m=3$ and $m=4$ in the
+first column all polygons have the value $3$ \cite{GL}. A minus sign means that the search found no better polygon than the regular one.}\label{tab:small}
+\end{table}
+
+The following questions remain.
+\begin{enumerate}
+\item[(1)] Are $t_m=\ctr(P_m)$ and $p_m=c_0(P_m)$ true for $m=10,14,18,\dots$? By Theorem~\ref{thm:symmetric} a counterexample is not centrally symmetric.
+\item[(2)] Are $l_5=c_1(P_5)$ and $l_m=c_1(P_m)$ for $m=6,10,14,\dots$ true?
+\item[(3)] Are $t_7$, $p_7$, $p_8$ and $p_9$ all equal to $\frac73$? The best polygons that the search found for these four numbers are close to an affine regular hexagon.
+\end{enumerate}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages and run for less than a minute each. Polygons with given
+vertices are treated with whole numbers and fractions, without rounding.
+
+The program \file{verify.py} computes $\ctr$ and $c_0$ of the polygons in \file{polygons.json} from the definition, as hulls of finitely many points. For $c_1$ it checks the bounds
+with the quadratic forms of Section~\ref{sec:lines}. It compares the formulas of Proposition~\ref{prop:regular} with the definition for $m\le16$ and checks the comparisons of
+Theorem~\ref{thm:no} for all $m\le4000$. It tests Lemmas~\ref{lem:formulas}, \ref{lem:compare} and~\ref{lem:four}, the inequalities in the proof of the last one, Theorem~\ref{thm:symmetric} and
+Proposition~\ref{prop:five} on random polygons.
+
+The program \file{second\_check.py} shares no code with the first one. It finds hulls by another method and proves the bounds for $c_1$, up to $10^{-6}$, in another way: it computes the area of the
+hull for finitely many lines and uses a bound for the second derivative between them. For hexagons it goes through all coordinates in Case 3 of the proof of
+Lemma~\ref{lem:four} that are multiples of $\frac1{24}$.
+
+The proofs use the programs only for the five polygons in Section~\ref{sec:lines}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AFZ}
+M. Alexander, M. Fradelizi, and A. Zvavitch, Polytopes of maximal volume product, \emph{Discrete Comput. Geom.} \textbf{62} (2019), 583-600.
+\href{https://arxiv.org/abs/1708.07914}{arXiv:1708.07914}.
+
+\bibitem{DD06}
+Y. Du and R. Ding, On the maximum area pentagon in a planar point set, \emph{Appl. Math. Lett.} \textbf{19} (2006), 1228-1236.
+\href{https://doi.org/10.1016/j.aml.2006.01.006}{doi:10.1016/j.aml.2006.01.006}.
+
+\bibitem{DD08}
+Y. Du and R. Ding, On maximum area polygons in a planar point set, \emph{Elem. Math.} \textbf{63} (2008), 88-96.
+\href{https://doi.org/10.4171/EM/91}{doi:10.4171/EM/91}.
+
+\bibitem{DFT}
+Y. Du, H. Feng, and H. Tan, More on the maximum area polygons in a planar point set, \emph{Int. J. Appl. Math.} \textbf{26} (2013), 701-712.
+\href{https://doi.org/10.12732/ijam.v26i6.6}{doi:10.12732/ijam.v26i6.6}.
+
+\bibitem{FR}
+I. F\'ary and L. R\'edei, Der zentralsymmetrische Kern und die zentralsymmetrische H\"ulle von konvexen K\"orpern, \emph{Math. Ann.} \textbf{122} (1950), 205-220.
+\href{https://doi.org/10.1007/BF01342966}{doi:10.1007/BF01342966}.
+
+\bibitem{FMRWY}
+R. Fleischer, K. Mehlhorn, G. Rote, E. Welzl, and C. Yap, Simultaneous inner and outer approximation of shapes, \emph{Algorithmica} \textbf{8} (1992), 365-389.
+\href{https://doi.org/10.1007/BF01758852}{doi:10.1007/BF01758852}.
+
+\bibitem{G}
+\'A. G.Horv\'ath, Volume of convex hull of two bodies and related problems, in: \emph{Discrete Geometry and Symmetry}, Springer Proc. Math. Stat. 234, Springer, Cham, 2018, 201-224.
+\href{https://arxiv.org/abs/1509.08859}{arXiv:1509.08859}.
+
+\bibitem{GL}
+\'A. G.Horv\'ath and Zs. L\'angi, On the volume of the convex hull of two convex bodies, \emph{Monatsh. Math.} \textbf{174} (2014), 219-229.
+\href{https://arxiv.org/abs/1302.6164}{arXiv:1302.6164}.
+
+\bibitem{IKW}
+D. Ismailescu, M. J. Kim, and E. Wang, On the maximum area of inscribed polygons, \emph{Elem. Math.} \textbf{76} (2021), 45-61.
+\href{https://arxiv.org/abs/2104.12172}{arXiv:2104.12172}.
+
+\bibitem{LW}
+Zs. L\'angi and S. Wang, Variants of a theorem of Macbeath in finite dimensional normed spaces, preprint, version 1 of 15 July 2025,
+version 3 of 29 December 2025. \href{https://arxiv.org/abs/2507.11496}{arXiv:2507.11496}.
+
+\bibitem{MS}
+H. Martini and K. J. Swanepoel, Antinorms and Radon curves, \emph{Aequationes Math.} \textbf{72} (2006), 110-138.
+\href{https://arxiv.org/abs/math/0409200}{arXiv:math/0409200}.
+
+\bibitem{MR}
+M. Meyer and S. Reisner, On the volume product of polygons, \emph{Abh. Math. Semin. Univ. Hambg.} \textbf{81} (2011), 93-100.
+\href{https://doi.org/10.1007/s12188-011-0054-3}{doi:10.1007/s12188-011-0054-3}.
+
+\bibitem{RS}
+C. A. Rogers and G. C. Shephard, Some extremal problems for convex bodies, \emph{Mathematika} \textbf{5} (1958), 93-102.
+\href{https://doi.org/10.1112/S0025579300001418}{doi:10.1112/S0025579300001418}.
+
+\bibitem{Sas}
+E. Sas, \"Uber eine Extremumeigenschaft der Ellipsen, \emph{Compositio Math.} \textbf{6} (1939), 468-470.
+\url{http://www.numdam.org/item/CM_1939__6__468_0/}.
+
+\bibitem{SVV}
+D. Svrtan, D. Veljan, and V. Volenec, Geometry of pentagons: from Gauss to Robbins, preprint, 2004.
+\href{https://arxiv.org/abs/math/0403503}{arXiv:math/0403503}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Regular polygons and the convex hull of two touching copies"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  G.Horvath and Langi asked in 2014 whether among all convex m-gons the regular one has the smallest convex hull with a
+  touching second copy, relative to its area, where the copy is a translate, the image under a reflection in a point or
+  the image under a reflection in a line. This repository has a paper that shows that the answer is no in all three cases
+  for every m from 7 on that is not of the form 4k+2, and yes for hexagons and the first two kinds of copies (for translates
+  the value for hexagons is due to Ismailescu, Kim and Wang, and the answer no for m other than 9 follows from a lemma of
+  Du and Ding), and two
+  programs that check it. Not peer reviewed. The programs are under the MIT License. The paper and the text are under the
+  Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - convex polygon
+  - regular polygon
+  - convex hull
+  - area
+  - volume product
